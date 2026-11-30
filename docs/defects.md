@@ -6,7 +6,7 @@
 
 What broke, why, how it was settled, and what keeps it from coming back. One entry per real defect
 detected (code, configuration, content, tool, environment, third party or the way we work), each
-with its regression test, check or rule. **9 defects**: 9 fixed, 0 worked around, 0 open.
+with its regression test, check or rule. **10 defects**: 10 fixed, 0 worked around, 0 open.
 
 Types: code, configuration, content, tool, environment, third party, process. Tags: ci, docker, git, oca, odoo, simulator, tests, windows.
 
@@ -23,6 +23,7 @@ Types: code, configuration, content, tool, environment, third party, process. Ta
 | [DEF-007](#def-007) | 2026-11-30 | Four coherence checks passed without examining a single row | code | minor | ✓ fixed |
 | [DEF-008](#def-008) | 2026-11-30 | Contracts ended after one month: customers were billed once instead of every month | configuration | major | ✓ fixed |
 | [DEF-009](#def-009) | 2026-11-30 | On a computer without Docker, the hooks crashed instead of skipping the secret scan | code | minor | ✓ fixed |
+| [DEF-010](#def-010) | 2026-11-30 | On macOS the git hooks never ran: saved from Windows without the executable bit | configuration | major | ✓ fixed |
 
 ## Entries
 
@@ -140,3 +141,15 @@ Types: code, configuration, content, tool, environment, third party, process. Ta
 - **Lesson:** A missing program is not a failing one: test the case where it is not there at all.
 - **Proof:** `tests/tools/test_hooks.py`
 - **Links:** MAINT-01
+
+<a id="def-010"></a>
+### DEF-010 · On macOS the git hooks never ran: saved from Windows without the executable bit
+
+`2026-11-30` · configuration · major · ✓ fixed · tags: `git`
+
+- **Finding:** On a new Mac, with core.hooksPath set to .githooks, `git commit` printed "The '.githooks/pre-commit' hook was ignored because it's not set as executable" and committed without any check.
+- **Cause:** The hooks were created on Windows, which has no executable bit: git stored them as 100644. macOS honours the bit and skips a hook that lacks it, with a hint rather than an error. Windows runs them regardless, so it never showed.
+- **Solution:** The bit is stored in git (`git update-index --chmod=+x`), so every clone gets runnable hooks; a test checks the mode of every file in .githooks.
+- **Result:** The hooks run on macOS as on Windows; a hook saved again without the bit fails the test.
+- **Lesson:** Two systems, one repository: what Windows ignores (executable bit, line endings, case) is still checked.
+- **Proof:** `tests/tools/test_hooks.py`

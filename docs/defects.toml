@@ -152,3 +152,18 @@ resultat = "The hooks run on a computer without Docker; CI still runs the scan."
 lecon = "A missing program is not a failing one: test the case where it is not there at all."
 preuve = ["tests/tools/test_hooks.py"]
 liens = ["MAINT-01"]
+
+[[defaut]]
+id = "DEF-010"
+date = 2026-11-30
+titre = "On macOS the git hooks never ran: saved from Windows without the executable bit"
+type = "configuration"
+etiquettes = ["git"]
+gravite = "major"
+statut = "fixed"
+constat = "On a new Mac, with core.hooksPath set to .githooks, `git commit` printed \"The '.githooks/pre-commit' hook was ignored because it's not set as executable\" and committed without any check."
+cause = "The hooks were created on Windows, which has no executable bit: git stored them as 100644. macOS honours the bit and skips a hook that lacks it, with a hint rather than an error. Windows runs them regardless, so it never showed."
+solution = "The bit is stored in git (`git update-index --chmod=+x`), so every clone gets runnable hooks; a test checks the mode of every file in .githooks."
+resultat = "The hooks run on macOS as on Windows; a hook saved again without the bit fails the test."
+lecon = "Two systems, one repository: what Windows ignores (executable bit, line endings, case) is still checked."
+preuve = ["tests/tools/test_hooks.py"]
