@@ -1,0 +1,132 @@
+# Backlog: what is left to build, item by item. Each item names its module (one functional family) and
+# ticks its tasks as they are done. Features are linked once they exist in docs/features.md.
+
+[[milestone]]
+code = "R1"
+name = "Release 1, the end-to-end demo"
+
+[[item]]
+id = "BL-01"
+title = "Specification and documentation skeleton"
+moscow = "must"
+milestone = "R1"
+module = "project"
+status = "doing"
+added = 2026-11-27
+tasks = [
+  "[x] Decide: public repository, synthetic data, dbt on Snowflake, Streamlit, Cortex",
+  "[ ] ARCHITECTURE.md with its design principles",
+  "[ ] docs/features.md, first draft validated",
+  "[ ] docs/decisions.md, the first decisions",
+  "[ ] docs/roadmap.md and docs/defects.toml",
+]
+
+[[item]]
+id = "BL-02"
+title = "Synthetic source data for the two products"
+moscow = "must"
+milestone = "R1"
+module = "ingestion"
+status = "to do"
+added = 2026-11-27
+depends_on = ["BL-01"]
+tasks = ["[ ] Generator of CRM, ERP and fulfilment extracts"]
+
+[[item]]
+id = "BL-03"
+title = "Snowflake foundation: roles, databases, warehouses"
+moscow = "must"
+milestone = "R1"
+module = "platform"
+status = "to do"
+added = 2026-11-27
+depends_on = ["BL-01"]
+tasks = ["[ ] Setup scripts for each environment"]
+
+[[item]]
+id = "BL-04"
+title = "Ingestion into bronze"
+moscow = "must"
+milestone = "R1"
+module = "ingestion"
+status = "to do"
+added = 2026-11-27
+depends_on = ["BL-02", "BL-03"]
+tasks = ["[ ] Choose the ingestion pattern", "[ ] Load the extracts into bronze"]
+
+[[item]]
+id = "BL-05"
+title = "Silver layer: cleaned, deduplicated, conformed"
+moscow = "must"
+milestone = "R1"
+module = "transformation"
+status = "to do"
+added = 2026-11-27
+depends_on = ["BL-04"]
+tasks = ["[ ] dbt staging and intermediate models with tests"]
+
+[[item]]
+id = "BL-06"
+title = "Gold star schema with cycle time and First Time Right"
+moscow = "must"
+milestone = "R1"
+module = "analysis"
+status = "to do"
+added = 2026-11-27
+depends_on = ["BL-05"]
+tasks = ["[ ] Facts and dimensions with the KPI logic tested"]
+
+[[item]]
+id = "BL-07"
+title = "Governance: dictionary, glossary, tags and policies"
+moscow = "must"
+milestone = "R1"
+module = "governance"
+status = "to do"
+added = 2026-11-27
+depends_on = ["BL-06"]
+tasks = ["[ ] Data dictionary and business glossary", "[ ] Tags, masking and row access"]
+
+[[item]]
+id = "BL-08"
+title = "Semantic view of the KPIs"
+moscow = "must"
+milestone = "R1"
+module = "analysis"
+status = "to do"
+added = 2026-11-27
+depends_on = ["BL-06"]
+tasks = ["[ ] Semantic view with metrics, dimensions and verified queries"]
+
+[[item]]
+id = "BL-09"
+title = "Streamlit dashboard"
+moscow = "must"
+milestone = "R1"
+module = "dashboard"
+status = "to do"
+added = 2026-11-27
+depends_on = ["BL-08"]
+tasks = ["[ ] KPI overview, cycle time breakdown, root causes"]
+
+[[item]]
+id = "BL-10"
+title = "Cortex agent over the semantic view"
+moscow = "must"
+milestone = "R1"
+module = "agent"
+status = "to do"
+added = 2026-11-27
+depends_on = ["BL-07", "BL-08"]
+tasks = ["[ ] Agent answering KPI and definition questions"]
+
+[[item]]
+id = "BL-11"
+title = "Continuous integration and deployment"
+moscow = "must"
+milestone = "R1"
+module = "platform"
+status = "to do"
+added = 2026-11-27
+depends_on = ["BL-03"]
+tasks = ["[ ] Checks on every push, deployment to Snowflake"]
