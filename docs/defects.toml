@@ -1,0 +1,138 @@
+# Defects register: the source. The readable page, docs/defects.md, is generated from it by
+# `python tools/build_defects.py`, which also checks every entry (fields, lists, proofs, links).
+#
+# One entry per real defect detected (code, configuration, content, tool, environment, third party or the way
+# we work), even one caught during development. Entries follow each other (DEF-001, DEF-002...), are never
+# renumbered, and are written with the fix, in the same commit.
+#
+# Format shared by every project of the workspace: the keys are the same everywhere, the values are in the
+# repository's language. Keys: id, date (of the finding), titre, type, etiquettes, gravite, statut, constat,
+# cause, solution, resultat, preuve (test or check files, each naming the defect, or "Manual: ..." / "Rule: ..."),
+# and if needed lecon, liens (commits, catalogue features), reconstitue (entry written after the fact).
+# Allowed values (types, severities, statuses, tags): at the top of tools/build_defects.py.
+
+[[defaut]]
+id = "DEF-001"
+date = 2026-11-30
+titre = "Records created after loading the chart of accounts carried today's date instead of the simulated one"
+type = "code"
+etiquettes = ["simulator", "odoo"]
+gravite = "major"
+statut = "fixed"
+constat = "After a first simulated month, the sales users, their partners and Odoo's welcome tasks were stamped 2026-11-30, the real day of the run, while everything else was dated January 2025."
+cause = "Odoo stamps create_date and write_date with the transaction's clock, cached by the cursor until the next commit. Loading the Luxembourg chart of accounts commits internally: the cache emptied, and the next records took PostgreSQL's real now()."
+solution = "The frozen clock replaces the cursor's now() method itself for the whole run, so no commit can bring the real clock back; freezegun still freezes the Python clock."
+resultat = "Every business record is dated inside the simulated period; only the records Odoo creates at installation keep the installation date."
+lecon = "Odoo has two clocks, Python's and the transaction's: freezing one is not enough, and a cache is not a clock."
+preuve = ["source/simulator/verify.py"]
+liens = ["SOURCE-02"]
+
+[[defaut]]
+id = "DEF-002"
+date = 2026-11-30
+titre = "Odoo would not start: the random database password began with a dash"
+type = "code"
+etiquettes = ["docker", "odoo"]
+gravite = "minor"
+statut = "fixed"
+constat = "The first database creation stopped at once: \"wait-for-psql.py: error: argument --db_password: expected one argument\"."
+cause = "The password was drawn with token_urlsafe, whose alphabet includes '-'; the Odoo image passes it on its command line, where a leading dash reads as an option."
+solution = "The password is drawn in hexadecimal; the database user's password was changed in place, without recreating the volume."
+resultat = "The stack starts whatever the password drawn."
+lecon = "A secret passed on a command line must not be able to look like an option."
+preuve = ["tests/tools/test_odoo_tool.py"]
+liens = ["SOURCE-01"]
+
+[[defaut]]
+id = "DEF-003"
+date = 2026-11-30
+titre = "Creating the database failed: the running Odoo server initialised it at the same time"
+type = "code"
+etiquettes = ["docker", "odoo"]
+gravite = "minor"
+statut = "fixed"
+constat = "Installing the modules stopped on \"duplicate key value violates unique constraint pg_type_typname_nsp_index\"."
+cause = "The server container, started with --database on a database that did not exist yet, created it while the installation command created it too."
+solution = "The installation stops the server first and starts it again once done; the half-created, empty database was dropped."
+resultat = "init and reset create the database once, without race."
+preuve = ["Rule: tools/odoo.py install() stops the Odoo server before installing (its comment names DEF-003)"]
+liens = ["SOURCE-01"]
+
+[[defaut]]
+id = "DEF-004"
+date = 2026-11-30
+titre = "Credit control produced no reminders: its policies watched no account"
+type = "configuration"
+etiquettes = ["oca", "odoo"]
+gravite = "minor"
+statut = "fixed"
+constat = "Three monthly credit control runs ended done with no line at all."
+cause = "The OCA module's policies list the receivable accounts they watch; it was installed before the Luxembourg chart, so its policies had none. (On the first months no invoice was overdue enough either, which hid it.)"
+solution = "The simulator's setup gives the company's policy every receivable account of the chart."
+resultat = "Overdue invoices get their reminder lines from the first run where they are late enough."
+preuve = ["source/simulator/verify.py"]
+liens = ["SOURCE-02"]
+
+[[defaut]]
+id = "DEF-005"
+date = 2026-11-30
+titre = "Customers could not be created: their random VAT numbers failed Odoo's checksum"
+type = "code"
+etiquettes = ["simulator", "odoo"]
+gravite = "minor"
+statut = "fixed"
+constat = "The first simulated quote stopped on \"The VAT number [LU93552528] does not seem to be valid\"."
+cause = "The VAT numbers were random digits; the Luxembourg localisation brings base_vat, which checks each country's check digits."
+solution = "Fictitious VAT numbers are drawn with each country's official check-digit rule (LU, BE, FR, DE)."
+resultat = "Every generated number passes the validation Odoo applies."
+lecon = "Fake data must still be well formed: an ERP validates identifiers."
+preuve = ["tests/source/test_vat.py"]
+liens = ["SOURCE-02"]
+
+[[defaut]]
+id = "DEF-006"
+date = 2026-11-30
+titre = "Customers were stamped with today's date again: Odoo raises their rank through a new cursor"
+type = "code"
+etiquettes = ["simulator", "odoo"]
+gravite = "major"
+statut = "fixed"
+constat = "The date check found 160 customers whose write_date was the real time of the run, spreading minute by minute as invoices were posted; the full run was stopped and restarted."
+cause = "When an invoice is posted, Odoo raises the customer's rank in a post-commit hook that opens a new database cursor. The clock replaced now() on the simulator's cursor only (DEF-001's fix), not on cursors opened afterwards."
+solution = "The clock replaces now() on Odoo's cursor class for the whole run, and restores it at the end."
+resultat = "Every cursor, old or new, writes at the simulated time; the date check passes on every business table."
+lecon = "Patch the clock where every path goes through it, the class, not the one object we happen to hold."
+preuve = ["source/simulator/verify.py"]
+liens = ["SOURCE-02", "SOURCE-04"]
+
+[[defaut]]
+id = "DEF-007"
+date = 2026-11-30
+titre = "Four coherence checks passed without examining a single row"
+type = "code"
+etiquettes = ["tests"]
+gravite = "minor"
+statut = "fixed"
+constat = "B04 flagged every confirmed order; looking at why showed that B03, B05 and B06 joined tasks to orders through the same column and had passed with nothing to check."
+cause = "Odoo leaves the task's own sale order field empty; the task is linked to its order through its order line. A join on an empty column returns no row, and no faulty row reads as a pass."
+solution = "Tasks are joined through their order line, and every check now counts the rows it examines: a check that examined none fails."
+resultat = "Each check reports how many rows it examined, and cannot pass vacuously."
+lecon = "No faulty row is not proof: a check must also show it looked at something."
+preuve = ["tests/source/test_coherence.py"]
+liens = ["SOURCE-04"]
+
+[[defaut]]
+id = "DEF-008"
+date = 2026-11-30
+titre = "Contracts ended after one month: customers were billed once instead of every month"
+type = "configuration"
+etiquettes = ["oca", "simulator"]
+gravite = "major"
+statut = "fixed"
+constat = "After the full run, all 35 checks passed, yet there were 4,152 invoices where the use case expects about 20,000: 1,458 contracts had a single invoice and every contract ended one month after its start."
+cause = "The OCA contract module computes a contract's end from the product's number of recurrences, which defaults to one month; the simulator never set it to the family's term (36 or 24 months). The coherence checks tested that records agreed with each other, not with the use case's volumes and terms."
+solution = "Each recurring product carries its family's term from the catalogue; two checks are added: a contract runs for its family's term (W18), and a running contract is never overdue for its monthly invoice (W19). Both were seen failing on the defective run."
+resultat = "Contracts run for 36 or 24 months and are invoiced every month."
+lecon = "Coherent is not correct: check the data against the specification too, not only against itself."
+preuve = ["source/simulator/coherence/delivery.py"]
+liens = ["SOURCE-02", "SOURCE-04"]

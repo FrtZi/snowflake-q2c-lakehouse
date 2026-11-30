@@ -1,0 +1,23 @@
+{
+  "reasons": [
+    {"code": "CUSTOMER_CHANGE", "label": "Customer change", "stage": "QUOTE", "internal_error": false, "category": "CUSTOMER", "owner": "Sales"},
+    {"code": "PRICING_ERROR", "label": "Wrong tariff or discount", "stage": "QUOTE", "internal_error": true, "category": "PROCESS", "owner": "Sales Operations"},
+    {"code": "CONFIG_ERROR", "label": "Invalid configuration", "stage": "QUOTE", "internal_error": true, "category": "PROCESS", "owner": "Pre-sales"},
+    {"code": "APPROVAL_REJECTED", "label": "Discount approval rejected", "stage": "QUOTE", "internal_error": true, "category": "PROCESS", "owner": "Sales Management"},
+    {"code": "MISSING_CUSTOMER_DATA", "label": "Missing customer data", "stage": "ORDER", "internal_error": true, "category": "DATA", "owner": "Master Data"},
+    {"code": "WRONG_QUANTITY", "label": "Wrong quantity", "stage": "ORDER", "internal_error": true, "category": "PEOPLE", "owner": "Sales Administration"},
+    {"code": "CREDIT_HOLD", "label": "Credit hold", "stage": "ORDER", "internal_error": false, "category": "CONTROL", "owner": "Credit Management"},
+    {"code": "SITE_NOT_SERVICEABLE", "label": "Site not serviceable", "stage": "FULFILMENT", "internal_error": true, "category": "PROCESS", "owner": "Pre-sales"},
+    {"code": "INSTALLATION_FAILED", "label": "Installation failed", "stage": "FULFILMENT", "internal_error": true, "category": "PEOPLE", "owner": "Field Operations"},
+    {"code": "WRONG_EQUIPMENT", "label": "Wrong equipment shipped", "stage": "FULFILMENT", "internal_error": true, "category": "PROCESS", "owner": "Logistics"},
+    {"code": "PORTING_REJECTED", "label": "Porting rejected", "stage": "FULFILMENT", "internal_error": true, "category": "DATA", "owner": "Mobile Operations"},
+    {"code": "PROVISIONING_FAILURE", "label": "Provisioning failure", "stage": "FULFILMENT", "internal_error": true, "category": "SYSTEM", "owner": "Network Operations"},
+    {"code": "SITE_NOT_READY", "label": "Site not ready", "stage": "FULFILMENT", "internal_error": false, "category": "CUSTOMER", "owner": "Field Operations"},
+    {"code": "WRONG_TARIFF_BILLED", "label": "Wrong tariff billed", "stage": "BILLING", "internal_error": true, "category": "PROCESS", "owner": "Billing"},
+    {"code": "WRONG_PRORATA", "label": "Wrong pro-rata", "stage": "BILLING", "internal_error": true, "category": "SYSTEM", "owner": "Billing"},
+    {"code": "WRONG_VAT", "label": "Wrong VAT treatment", "stage": "BILLING", "internal_error": true, "category": "DATA", "owner": "Finance"},
+    {"code": "WRONG_BILLING_ADDRESS", "label": "Wrong billing address", "stage": "BILLING", "internal_error": true, "category": "DATA", "owner": "Master Data"},
+    {"code": "DISPUTE_OUR_ERROR", "label": "Dispute caused by our invoice", "stage": "COLLECTION", "internal_error": true, "category": "PROCESS", "owner": "Finance"},
+    {"code": "DISPUTE_SERVICE", "label": "Dispute about the service", "stage": "COLLECTION", "internal_error": false, "category": "CUSTOMER", "owner": "Customer Care"}
+  ]
+}

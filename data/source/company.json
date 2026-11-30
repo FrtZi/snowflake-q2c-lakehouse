@@ -1,0 +1,20 @@
+{
+  "name": "Altaira Telecom",
+  "country": "lu",
+  "chart": "lu",
+  "email_domain": "altaira-telecom.example",
+  "payment_term_days": 30,
+  "teams": [
+    {"code": "LU", "name": "Sales Luxembourg", "reps": ["Léa Muller", "Tom Weber", "Sara Klein", "Max Schmit"]},
+    {"code": "BE", "name": "Sales Belgium", "reps": ["Lucas Peeters", "Emma Janssens", "Noah Maes"]},
+    {"code": "FR", "name": "Sales France", "reps": ["Hugo Martin", "Chloé Bernard", "Paul Dubois"]},
+    {"code": "DE", "name": "Sales Germany", "reps": ["Jonas Fischer", "Lena Wagner", "Felix Becker"]}
+  ],
+  "task_stages": ["To do", "In progress", "On hold", "Done"],
+  "projects": [
+    {"code": "VALIDATION", "name": "Order validation", "steps": ["Order validation"]},
+    {"code": "FIBRE", "name": "Fibre delivery", "steps": ["Feasibility check", "Site survey", "Installation", "Provisioning", "Activation"]},
+    {"code": "MOBILE", "name": "Mobile delivery", "steps": ["Number porting", "Activation"]}
+  ],
+  "dispute_activity": "Dispute"
+}

@@ -1,0 +1,21 @@
+{
+  "company_prefixes": ["Arden", "Belmont", "Calder", "Dovren", "Elstar", "Fenwick", "Galvan", "Hollis", "Ivora", "Juniper",
+    "Kestrel", "Lumen", "Marlow", "Norvik", "Orchid", "Pellar", "Quorra", "Rivane", "Solvent", "Tamsin", "Ulmer",
+    "Verdane", "Wexford", "Yarrow", "Zenith", "Aurel", "Brisk", "Corvan", "Delmar", "Estova", "Granite", "Halden"],
+  "company_sectors": ["Logistics", "Foods", "Pharma", "Chemicals", "Energy", "Retail", "Clinics", "Engineering",
+    "Consulting", "Insurance", "Hotels", "Construction", "Media", "Software", "Transport", "Finance", "Labs"],
+  "legal_suffix": {"lu": "S.à r.l.", "be": "SRL", "fr": "SAS", "de": "GmbH"},
+  "public_prefix": {"lu": "Commune de", "be": "Ville de", "fr": "Mairie de", "de": "Stadtwerke"},
+  "cities": {
+    "lu": [["Luxembourg", "L-1"], ["Esch-sur-Alzette", "L-4"], ["Differdange", "L-4"], ["Ettelbruck", "L-9"]],
+    "be": [["Bruxelles", "1"], ["Liège", "4"], ["Namur", "5"], ["Arlon", "67"]],
+    "fr": [["Metz", "57"], ["Nancy", "54"], ["Thionville", "57"], ["Strasbourg", "67"]],
+    "de": [["Trier", "54"], ["Saarbrücken", "66"], ["Koblenz", "56"], ["Köln", "50"]]
+  },
+  "streets": ["Rue de la Gare", "Avenue de la Liberté", "Route d'Arlon", "Grand-Rue", "Rue du Commerce", "Hauptstraße",
+    "Bahnhofstraße", "Rue de l'Industrie", "Boulevard Royal", "Rue des Prés"],
+  "first_names": ["Camille", "Lucas", "Léa", "Hugo", "Anna", "Jonas", "Lena", "Felix", "Sofia", "Mateo", "Emma", "Liam",
+    "Noah", "Chloé", "Sanne", "Daan", "Inès", "Tom", "Olivia", "Finn", "Elena", "Luca", "Marie", "Paul", "Sara"],
+  "last_names": ["Martin", "Bernard", "Muller", "Schmit", "Weber", "Peeters", "Janssens", "Dubois", "Fischer", "Wagner",
+    "Becker", "Klein", "Hoffmann", "Lambert", "Moreau", "Maes", "Wolff", "Reuter", "Thill", "Kremer"]
+}

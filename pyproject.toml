@@ -1,0 +1,39 @@
+[project]
+name = "snowflake-q2c-lakehouse"
+version = "0.1.0"
+description = "Quote-to-cash lakehouse demo on Snowflake, fed by a simulated Odoo telecom operator"
+# Les outils tournent en 3.13 (pile commune) ; le simulateur tourne aussi dans le Python 3.12 de l'image Odoo.
+requires-python = ">=3.13"
+license = "Apache-2.0"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "pytest==9.0.1",
+  "python-stdnum==2.1",  # le validateur de TVA qu'utilise Odoo, pour tester les numéros générés
+  "ruff==0.14.6",
+  "tzdata==2025.2",  # fuseau du registre des défauts (tools/checks.py) : Windows n'a pas de base de fuseaux
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["source/odoo/addons"]  # modules OCA téléchargés : leur code n'est pas le nôtre
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C90", "SIM", "PL"]
+ignore = ["PLR2004"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["simulator", "tools", "metadata", "build_dictionary", "dictionary_pages", "checks"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 12
+
+[tool.ruff.lint.pylint]
+max-statements = 60
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["source", ".", "tools"]
+markers = ["feature(id): the catalogue feature (docs/features.md) the test proves"]

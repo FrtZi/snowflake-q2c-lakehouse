@@ -1,0 +1,22 @@
+{
+  "families": [
+    {"code": "FIBRE", "name": "Business Fibre & SD-WAN", "unit": "site", "contract_months": 36, "project": "FIBRE"},
+    {"code": "MOBILE", "name": "Mobile Fleet", "unit": "line", "contract_months": 24, "project": "MOBILE"}
+  ],
+  "products": [
+    {"code": "FIB-ACC-1G", "family": "FIBRE", "name": "Fibre access 1 Gbps (monthly, per site)", "kind": "recurring", "price_cents": 39000},
+    {"code": "FIB-ACC-10G", "family": "FIBRE", "name": "Fibre access 10 Gbps (monthly, per site)", "kind": "recurring", "price_cents": 115000},
+    {"code": "FIB-SDWAN", "family": "FIBRE", "name": "SD-WAN service (monthly, per site)", "kind": "recurring", "price_cents": 15000},
+    {"code": "FIB-SLA-PREM", "family": "FIBRE", "name": "Premium SLA 4 h (monthly, per site)", "kind": "recurring", "price_cents": 9000},
+    {"code": "FIB-IP-STATIC", "family": "FIBRE", "name": "Static IP block /29 (monthly, per site)", "kind": "recurring", "price_cents": 2500},
+    {"code": "FIB-ROUTER", "family": "FIBRE", "name": "Managed edge router", "kind": "equipment", "price_cents": 120000},
+    {"code": "FIB-INSTALL", "family": "FIBRE", "name": "Installation and commissioning (per site)", "kind": "one_time", "price_cents": 150000},
+    {"code": "MOB-PLAN-S", "family": "MOBILE", "name": "Business mobile 20 GB (monthly, per line)", "kind": "recurring", "price_cents": 2500},
+    {"code": "MOB-PLAN-L", "family": "MOBILE", "name": "Business mobile unlimited (monthly, per line)", "kind": "recurring", "price_cents": 4500},
+    {"code": "MOB-MDM", "family": "MOBILE", "name": "Device management (monthly, per line)", "kind": "recurring", "price_cents": 400},
+    {"code": "MOB-SIM", "family": "MOBILE", "name": "SIM card", "kind": "equipment", "price_cents": 0},
+    {"code": "MOB-PHONE-STD", "family": "MOBILE", "name": "Smartphone standard", "kind": "equipment", "price_cents": 39000},
+    {"code": "MOB-PHONE-PRO", "family": "MOBILE", "name": "Smartphone pro", "kind": "equipment", "price_cents": 99000},
+    {"code": "MOB-ACTIVATION", "family": "MOBILE", "name": "Line activation and porting (per line)", "kind": "one_time", "price_cents": 1500}
+  ]
+}

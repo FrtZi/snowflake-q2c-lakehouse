@@ -15,33 +15,45 @@ status = "doing"
 added = 2026-11-27
 tasks = [
   "[x] Decide: public repository, synthetic data, dbt on Snowflake, Streamlit, Cortex",
-  "[ ] ARCHITECTURE.md with its design principles",
+  "[x] Use case validated (docs/spec/use-case.md)",
+  "[x] ARCHITECTURE.md with its design principles",
   "[ ] docs/features.md, first draft validated",
-  "[ ] docs/decisions.md, the first decisions",
-  "[ ] docs/roadmap.md and docs/defects.toml",
+  "[x] docs/decisions.md, the first decisions",
+  "[x] docs/roadmap.md and docs/defects.toml",
 ]
 
 [[item]]
 id = "BL-02"
-title = "Synthetic source data for the two products"
+title = "Simulated Odoo source filled with Altaira Telecom's quote-to-cash history"
 moscow = "must"
 milestone = "R1"
-module = "ingestion"
-status = "to do"
+module = "source"
+status = "done"
 added = 2026-11-27
 depends_on = ["BL-01"]
-tasks = ["[ ] Generator of CRM, ERP and fulfilment extracts"]
+features = ["SOURCE-01", "SOURCE-02", "SOURCE-03", "SOURCE-04"]
+tasks = [
+  "[x] Odoo 19 + OCA in its own container, one environment",
+  "[x] Simulator: deterministic plan applied under a frozen clock",
+  "[x] Parameters in data/source",
+  "[x] Coherence checks within and between tables",
+  "[x] Full run January 2025 to October 2026, verified",
+]
 
 [[item]]
 id = "BL-03"
-title = "Snowflake foundation: roles, databases, warehouses"
+title = "Snowflake foundation: roles, database, warehouses, budget, Git repository"
 moscow = "must"
 milestone = "R1"
 module = "platform"
-status = "to do"
+status = "done"
 added = 2026-11-27
 depends_on = ["BL-01"]
-tasks = ["[ ] Setup scripts for each environment"]
+features = ["PLATFORM-01", "PLATFORM-02", "PLATFORM-03", "PLATFORM-04"]
+tasks = [
+  "[x] Versioned, idempotent scripts: roles, warehouses, database and schemas, grants, budget, Git repository",
+  "[x] Run on the account and checked role by role",
+]
 
 [[item]]
 id = "BL-04"
@@ -129,4 +141,34 @@ module = "platform"
 status = "to do"
 added = 2026-11-27
 depends_on = ["BL-03"]
-tasks = ["[ ] Checks on every push, deployment to Snowflake"]
+tasks = [
+  "[x] Quality guards in git hooks and CI, reused from the workspace's projects",
+  "[ ] Checks on every push, deployment to Snowflake",
+]
+
+[[item]]
+id = "BL-12"
+title = "Operational data documented: ontology and data dictionary of the Odoo models in scope"
+moscow = "must"
+milestone = "R1"
+module = "governance"
+status = "done"
+added = 2026-11-30
+depends_on = ["BL-02"]
+features = ["GOV-01", "GOV-02"]
+tasks = ["[x] Ontology of the business concepts and their Odoo models", "[x] Dictionary generated from Odoo's metadata"]
+
+[[milestone]]
+code = "R2"
+name = "Release 2, further trials"
+
+[[item]]
+id = "BL-13"
+title = "Odoo running inside Snowflake (Snowpark Container Services)"
+moscow = "could"
+milestone = "R2"
+module = "source"
+status = "to do"
+added = 2026-11-30
+depends_on = ["BL-02"]
+tasks = ["[ ] Trial and comparison with the local setup"]

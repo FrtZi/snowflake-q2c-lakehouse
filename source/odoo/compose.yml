@@ -1,0 +1,48 @@
+# Le système opérationnel simulé d'Altaira Telecom : Odoo Community 19 + PostgreSQL 18, un seul environnement
+# (démo). Lancé par tools/odoo.py, qui lit data/source/odoo.json et fournit le mot de passe par .env (local,
+# ignoré par git). Mêmes images, épinglées par empreinte, que la suite de gestion d'Altaïra.
+name: altaira-telecom
+
+services:
+  db:
+    image: postgres:18@sha256:5a5a84b19854a9ffaa54082c166ff4ec27473a361e496e5ea167f298f2da9722
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?mot de passe manquant, lancer par tools/odoo.py}"
+      POSTGRES_DB: postgres
+    volumes:
+      # Depuis PostgreSQL 18 les données vont dans /var/lib/postgresql/<version>/ : on monte le parent.
+      - db:/var/lib/postgresql
+    # Pas de port publié : la base n'est joignable que par le conteneur Odoo (l'extraction viendra plus tard).
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  odoo:
+    image: odoo:19@sha256:77bac5cd1e065210828f34883a7f76740b7373d06dd3a5a55d3eeb31ee2f85cd
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PASSWORD: ${POSTGRES_PASSWORD}
+      # Le simulateur, le lecteur de métadonnées et leurs paramètres, importables depuis « odoo shell ».
+      PYTHONPATH: /mnt/repo/source
+      Q2C_DATA: /mnt/repo/data/source
+      Q2C_GOVERNANCE: /mnt/repo/data/governance
+    command: ["--database", "${ODOO_DB}", "--db-filter", "^${ODOO_DB}$$"]
+    ports:
+      # 127.0.0.1 : Odoo n'est joignable que depuis ce PC.
+      - "127.0.0.1:${ODOO_PORT:?port manquant, lancer par tools/odoo.py}:8069"
+    volumes:
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./addons:/mnt/extra-addons:ro
+      - ../../source/simulator:/mnt/repo/source/simulator:ro
+      - ../../source/metadata:/mnt/repo/source/metadata:ro
+      - ../../data:/mnt/repo/data:ro
+      - data:/var/lib/odoo
+
+volumes:
+  db:
+  data:

@@ -1,0 +1,9 @@
+# Secrets locaux : le mot de passe de la base de démo, tiré au premier lancement.
+.env
+# Modules OCA téléchargés à leur commit épinglé (data/source/odoo.json) par tools/oca.py.
+source/odoo/addons/
+# Outils Python.
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

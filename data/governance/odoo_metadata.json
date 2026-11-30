@@ -1,0 +1,3446 @@
+{
+ "_generated": "by tools/build_dictionary.py extract, from the running Odoo: never edit by hand",
+ "models": {
+  "res.partner": {
+   "table": "res_partner",
+   "rows": 808,
+   "description": "Contact",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      808
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:15:30.784115"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:16:23.214752"
+     ]
+    },
+    "active": {
+     "label": "Active",
+     "help": "",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       true,
+       805
+      ],
+      [
+       false,
+       3
+      ]
+     ]
+    },
+    "name": {
+     "label": "Name",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true
+    },
+    "is_company": {
+     "label": "Is a Company",
+     "help": "Check if the contact is a company, otherwise it is a person",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       false,
+       412
+      ],
+      [
+       true,
+       396
+      ]
+     ]
+    },
+    "parent_id": {
+     "label": "Related Company",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.partner",
+     "stored": true,
+     "samples": []
+    },
+    "commercial_partner_id": {
+     "label": "Commercial Entity",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.partner",
+     "stored": true,
+     "samples": []
+    },
+    "country_id": {
+     "label": "Country",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.country",
+     "stored": true,
+     "samples": []
+    },
+    "street": {
+     "label": "Street",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true
+    },
+    "city": {
+     "label": "City",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "Ettelbruck",
+      "Differdange",
+      "Luxembourg"
+     ]
+    },
+    "zip": {
+     "label": "Zip",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "4765",
+      "50634",
+      "54655"
+     ]
+    },
+    "vat": {
+     "label": "Tax ID",
+     "help": "You can use '/' to indicate that the customer has no Tax ID.",
+     "type": "char",
+     "relation": "",
+     "stored": true
+    },
+    "email": {
+     "label": "Email",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true
+    },
+    "customer_rank": {
+     "label": "Customer Rank",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0,
+      544
+     ]
+    },
+    "property_account_position_id": {
+     "label": "Fiscal Position",
+     "help": "The fiscal position determines the taxes/accounts used for this contact.",
+     "type": "many2one",
+     "relation": "account.fiscal.position",
+     "stored": true,
+     "samples": []
+    }
+   }
+  },
+  "res.users": {
+   "table": "res_users",
+   "rows": 17,
+   "description": "User",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      17
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:15:30.784115"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:16:12.236485"
+     ]
+    },
+    "active": {
+     "label": "Active",
+     "help": "",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       true,
+       14
+      ],
+      [
+       false,
+       3
+      ]
+     ]
+    },
+    "login": {
+     "label": "Login",
+     "help": "Used to log into the system",
+     "type": "char",
+     "relation": "",
+     "stored": true
+    },
+    "partner_id": {
+     "label": "Related Partner",
+     "help": "Partner-related data of the user",
+     "type": "many2one",
+     "relation": "res.partner",
+     "stored": true,
+     "samples": []
+    }
+   }
+  },
+  "crm.team": {
+   "table": "crm_team",
+   "rows": 7,
+   "description": "Sales Team",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      7
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:15:53.008868"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:16:03.851741"
+     ]
+    },
+    "active": {
+     "label": "Active",
+     "help": "If the active field is set to false, it will allow you to hide the Sales Team without removing it.",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       true,
+       5
+      ],
+      [
+       false,
+       2
+      ]
+     ]
+    },
+    "name": {
+     "label": "Sales Team",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "Point of Sale",
+      "Sales",
+      "Sales Belgium"
+     ]
+    }
+   }
+  },
+  "crm.lead": {
+   "table": "crm_lead",
+   "rows": 3523,
+   "description": "Lead",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      3523
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-02 12:59:52",
+      "2026-10-30 17:26:30"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-02 16:34:02",
+      "2026-10-30 17:26:30"
+     ]
+    },
+    "active": {
+     "label": "Active",
+     "help": "",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       true,
+       2452
+      ],
+      [
+       false,
+       1071
+      ]
+     ]
+    },
+    "name": {
+     "label": "Opportunity",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "Mobile Fleet for Commune de Luxembourg",
+      "Business Fibre & SD-WAN for Commune de Luxembourg",
+      "Mobile Fleet for Commune de Ettelbruck"
+     ]
+    },
+    "type": {
+     "label": "Type",
+     "help": "",
+     "type": "selection",
+     "relation": "",
+     "stored": true,
+     "values": [
+      [
+       "lead",
+       "Lead"
+      ],
+      [
+       "opportunity",
+       "Opportunity"
+      ]
+     ],
+     "samples": [
+      [
+       "opportunity",
+       3523
+      ]
+     ]
+    },
+    "partner_id": {
+     "label": "Contact",
+     "help": "Linked partner (optional). Usually created when converting the lead. You can find a partner by its Name, TIN, Email or Internal Reference.",
+     "type": "many2one",
+     "relation": "res.partner",
+     "stored": true,
+     "samples": []
+    },
+    "user_id": {
+     "label": "Salesperson",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.users",
+     "stored": true,
+     "samples": []
+    },
+    "team_id": {
+     "label": "Sales Team",
+     "help": "",
+     "type": "many2one",
+     "relation": "crm.team",
+     "stored": true,
+     "samples": []
+    },
+    "stage_id": {
+     "label": "Stage",
+     "help": "",
+     "type": "many2one",
+     "relation": "crm.stage",
+     "stored": true,
+     "samples": []
+    },
+    "won_status": {
+     "label": "Won/Lost",
+     "help": "",
+     "type": "selection",
+     "relation": "",
+     "stored": true,
+     "values": [
+      [
+       "won",
+       "Won"
+      ],
+      [
+       "lost",
+       "Lost"
+      ],
+      [
+       "pending",
+       "Pending"
+      ]
+     ],
+     "samples": [
+      [
+       "won",
+       1861
+      ],
+      [
+       "lost",
+       1071
+      ],
+      [
+       "pending",
+       591
+      ]
+     ]
+    },
+    "probability": {
+     "label": "Probability",
+     "help": "",
+     "type": "float",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0.0,
+      100.0
+     ]
+    },
+    "date_closed": {
+     "label": "Closed Date",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-13 08:58:00",
+      "2026-10-30 16:09:44"
+     ]
+    }
+   }
+  },
+  "product.template": {
+   "table": "product_template",
+   "rows": 14,
+   "description": "Product",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      14
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2025-01-01 07:00:00"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2025-01-01 07:00:00"
+     ]
+    },
+    "active": {
+     "label": "Active",
+     "help": "If unchecked, it will allow you to hide the product without removing it.",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       true,
+       14
+      ]
+     ]
+    },
+    "name": {
+     "label": "Name",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "Business mobile 20 GB (monthly, per line)",
+      "Business mobile unlimited (monthly, per line)",
+      "Device management (monthly, per line)"
+     ]
+    },
+    "list_price": {
+     "label": "Sales Price",
+     "help": "Price at which the product is sold to customers.",
+     "type": "float",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0.0,
+      1500.0
+     ]
+    },
+    "type": {
+     "label": "Product Type",
+     "help": "Goods are tangible materials and merchandise you provide.\nA service is a non-material product you provide.",
+     "type": "selection",
+     "relation": "",
+     "stored": true,
+     "values": [
+      [
+       "consu",
+       "Goods"
+      ],
+      [
+       "service",
+       "Service"
+      ],
+      [
+       "combo",
+       "Combo"
+      ]
+     ],
+     "samples": [
+      [
+       "service",
+       10
+      ],
+      [
+       "consu",
+       4
+      ]
+     ]
+    },
+    "is_storable": {
+     "label": "Track Inventory",
+     "help": "A storable product is a product for which you manage stock.",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       false,
+       10
+      ],
+      [
+       true,
+       4
+      ]
+     ]
+    },
+    "categ_id": {
+     "label": "Product Category",
+     "help": "",
+     "type": "many2one",
+     "relation": "product.category",
+     "stored": true,
+     "samples": []
+    },
+    "is_contract": {
+     "label": "Is a contract",
+     "help": "",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       true,
+       8
+      ],
+      [
+       null,
+       6
+      ]
+     ]
+    },
+    "recurrence_number": {
+     "label": "Number of Recurrences",
+     "help": "Total number of recurrence periods for the contract.",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      36
+     ]
+    }
+   }
+  },
+  "product.product": {
+   "table": "product_product",
+   "rows": 14,
+   "description": "Product Variant",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      14
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2025-01-01 07:00:00"
+     ]
+    },
+    "write_date": {
+     "label": "Write Date",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2025-01-01 07:00:00"
+     ]
+    },
+    "active": {
+     "label": "Active",
+     "help": "If unchecked, it will allow you to hide the product without removing it.",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       true,
+       14
+      ]
+     ]
+    },
+    "default_code": {
+     "label": "Internal Reference",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "FIB-ACC-10G",
+      "FIB-ACC-1G",
+      "FIB-INSTALL"
+     ]
+    },
+    "product_tmpl_id": {
+     "label": "Product Template",
+     "help": "",
+     "type": "many2one",
+     "relation": "product.template",
+     "stored": true,
+     "samples": []
+    }
+   }
+  },
+  "product.category": {
+   "table": "product_category",
+   "rows": 5,
+   "description": "Product Category",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      5
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:15:51.396702"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:15:51.396702"
+     ]
+    },
+    "name": {
+     "label": "Name",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "Business Fibre & SD-WAN",
+      "Expenses",
+      "Goods"
+     ]
+    }
+   }
+  },
+  "sale.order": {
+   "table": "sale_order",
+   "rows": 4860,
+   "description": "Sales Order",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      4860
+     ]
+    },
+    "create_date": {
+     "label": "Creation Date",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-02 12:59:52",
+      "2026-10-30 17:26:30"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-03 12:23:19.123438",
+      "2026-10-30 17:26:30"
+     ]
+    },
+    "active": {
+     "label": "Active",
+     "help": "",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       true,
+       3523
+      ],
+      [
+       false,
+       1337
+      ]
+     ]
+    },
+    "currency_id": {
+     "label": "Currency",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.currency",
+     "stored": true,
+     "samples": []
+    },
+    "name": {
+     "label": "Order Reference",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "S00001",
+      "S00002",
+      "S00002-01"
+     ]
+    },
+    "unrevisioned_name": {
+     "label": "Original Reference",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "S00145",
+      "S00573",
+      "S01137"
+     ]
+    },
+    "revision_number": {
+     "label": "Revision",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0,
+      3
+     ]
+    },
+    "current_revision_id": {
+     "label": "Current revision",
+     "help": "",
+     "type": "many2one",
+     "relation": "sale.order",
+     "stored": true,
+     "samples": []
+    },
+    "state": {
+     "label": "Status",
+     "help": "",
+     "type": "selection",
+     "relation": "",
+     "stored": true,
+     "values": [
+      [
+       "draft",
+       "Quotation"
+      ],
+      [
+       "sent",
+       "Quotation Sent"
+      ],
+      [
+       "sale",
+       "Sales Order"
+      ],
+      [
+       "cancel",
+       "Cancelled"
+      ]
+     ],
+     "samples": [
+      [
+       "cancel",
+       2408
+      ],
+      [
+       "sale",
+       1861
+      ],
+      [
+       "sent",
+       558
+      ],
+      [
+       "draft",
+       33
+      ]
+     ]
+    },
+    "partner_id": {
+     "label": "Customer",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.partner",
+     "stored": true,
+     "samples": []
+    },
+    "user_id": {
+     "label": "Salesperson",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.users",
+     "stored": true,
+     "samples": []
+    },
+    "team_id": {
+     "label": "Sales Team",
+     "help": "",
+     "type": "many2one",
+     "relation": "crm.team",
+     "stored": true,
+     "samples": []
+    },
+    "opportunity_id": {
+     "label": "Opportunity",
+     "help": "",
+     "type": "many2one",
+     "relation": "crm.lead",
+     "stored": true,
+     "samples": []
+    },
+    "date_order": {
+     "label": "Order Date",
+     "help": "Creation date of draft/sent orders,\nConfirmation date of confirmed orders.",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-02 16:14:34",
+      "2026-10-30 17:26:30"
+     ]
+    },
+    "validity_date": {
+     "label": "Expiration",
+     "help": "Validity of the quotation. After this date, you will no longer be able to sign and pay it.",
+     "type": "date",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-02-01",
+      "2026-11-29"
+     ]
+    },
+    "amount_untaxed": {
+     "label": "Untaxed Amount",
+     "help": "",
+     "type": "monetary",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      310.0,
+      148614.13
+     ]
+    },
+    "amount_tax": {
+     "label": "Taxes",
+     "help": "",
+     "type": "monetary",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0.0,
+      25264.4
+     ]
+    },
+    "amount_total": {
+     "label": "Total",
+     "help": "",
+     "type": "monetary",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      310.0,
+      173878.53
+     ]
+    },
+    "tag_ids": {
+     "label": "Tags",
+     "help": "",
+     "type": "many2many",
+     "relation": "crm.tag",
+     "stored": true,
+     "samples": []
+    }
+   }
+  },
+  "sale.order.line": {
+   "table": "sale_order_line",
+   "rows": 21211,
+   "description": "Sales Order Line",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      21211
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-02 12:59:52",
+      "2026-10-30 17:26:30"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-03 12:23:19.123438",
+      "2026-10-30 21:00:00"
+     ]
+    },
+    "currency_id": {
+     "label": "Currency",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.currency",
+     "stored": true,
+     "samples": []
+    },
+    "order_id": {
+     "label": "Order Reference",
+     "help": "",
+     "type": "many2one",
+     "relation": "sale.order",
+     "stored": true,
+     "samples": []
+    },
+    "product_id": {
+     "label": "Product",
+     "help": "",
+     "type": "many2one",
+     "relation": "product.product",
+     "stored": true,
+     "samples": []
+    },
+    "product_uom_qty": {
+     "label": "Quantity",
+     "help": "",
+     "type": "float",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1.0,
+      150.0
+     ]
+    },
+    "price_unit": {
+     "label": "Unit Price",
+     "help": "",
+     "type": "float",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0.0,
+      1500.0
+     ]
+    },
+    "discount": {
+     "label": "Discount (%)",
+     "help": "",
+     "type": "float",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0.0,
+      30.0
+     ]
+    },
+    "price_subtotal": {
+     "label": "Subtotal",
+     "help": "",
+     "type": "monetary",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0.0,
+      142832.25
+     ]
+    },
+    "price_total": {
+     "label": "Total",
+     "help": "",
+     "type": "monetary",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0.0,
+      167113.73
+     ]
+    },
+    "contract_id": {
+     "label": "Contract",
+     "help": "",
+     "type": "many2one",
+     "relation": "contract.contract",
+     "stored": true,
+     "samples": []
+    },
+    "qty_invoiced": {
+     "label": "Invoiced Quantity",
+     "help": "",
+     "type": "float",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0.0,
+      3108.0
+     ]
+    }
+   }
+  },
+  "crm.tag": {
+   "table": "crm_tag",
+   "rows": 5,
+   "description": "CRM Tag",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      5
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2025-01-01 07:00:00"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2025-01-01 07:00:00"
+     ]
+    },
+    "name": {
+     "label": "Tag Name",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "Customer change",
+      "Discount approval rejected",
+      "Invalid configuration"
+     ]
+    }
+   }
+  },
+  "project.project": {
+   "table": "project_project",
+   "rows": 3,
+   "description": "Project",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      3
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2025-01-01 07:00:00"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2025-01-01 07:00:00"
+     ]
+    },
+    "active": {
+     "label": "Active",
+     "help": "",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       true,
+       3
+      ]
+     ]
+    },
+    "name": {
+     "label": "Name",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "Fibre delivery",
+      "Mobile delivery",
+      "Order validation"
+     ]
+    }
+   }
+  },
+  "project.task.type": {
+   "table": "project_task_type",
+   "rows": 109,
+   "description": "Task Stage",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      109
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:16:16.829567"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:16:16.829567"
+     ]
+    },
+    "active": {
+     "label": "Active",
+     "help": "",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       true,
+       109
+      ]
+     ]
+    },
+    "name": {
+     "label": "Name",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "Done",
+      "Cancelled",
+      "Inbox"
+     ]
+    }
+   }
+  },
+  "project.tags": {
+   "table": "project_tags",
+   "rows": 8,
+   "description": "Project Tags",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      8
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2025-01-01 07:00:00"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2025-01-01 07:00:00"
+     ]
+    },
+    "name": {
+     "label": "Name",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "Credit hold",
+      "Installation failed",
+      "Missing customer data"
+     ]
+    }
+   }
+  },
+  "project.task": {
+   "table": "project_task",
+   "rows": 7904,
+   "description": "Task",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      7904
+     ]
+    },
+    "create_date": {
+     "label": "Created On",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:16:16.829567"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated On",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:16:26.601116"
+     ]
+    },
+    "active": {
+     "label": "Active",
+     "help": "",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       true,
+       7904
+      ]
+     ]
+    },
+    "name": {
+     "label": "Title",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "S00001 · Activation",
+      "S00001 · Number porting",
+      "S00001 · Order validation"
+     ]
+    },
+    "project_id": {
+     "label": "Project",
+     "help": "",
+     "type": "many2one",
+     "relation": "project.project",
+     "stored": true,
+     "samples": []
+    },
+    "stage_id": {
+     "label": "Stage",
+     "help": "",
+     "type": "many2one",
+     "relation": "project.task.type",
+     "stored": true,
+     "samples": []
+    },
+    "state": {
+     "label": "State",
+     "help": "",
+     "type": "selection",
+     "relation": "",
+     "stored": true,
+     "values": [
+      [
+       "01_in_progress",
+       "In Progress"
+      ],
+      [
+       "02_changes_requested",
+       "Changes Requested"
+      ],
+      [
+       "03_approved",
+       "Approved"
+      ],
+      [
+       "1_done",
+       "Done"
+      ],
+      [
+       "1_canceled",
+       "Cancelled"
+      ],
+      [
+       "04_waiting_normal",
+       "Waiting"
+      ]
+     ],
+     "samples": [
+      [
+       "1_done",
+       7829
+      ],
+      [
+       "01_in_progress",
+       75
+      ]
+     ]
+    },
+    "sale_line_id": {
+     "label": "Sales Order Item",
+     "help": "Sales Order Item to which the time spent on this task will be added in order to be invoiced to your customer.\nBy default the sales order item set on the project will be selected. In the absence of one, the last prepaid sales order item that has time remaining will be used.\nRemove the sales order item in order to make this task non billable. You can also change or remove the sales order item of each timesheet entry individually.",
+     "type": "many2one",
+     "relation": "sale.order.line",
+     "stored": true,
+     "samples": []
+    },
+    "tag_ids": {
+     "label": "Tags",
+     "help": "",
+     "type": "many2many",
+     "relation": "project.tags",
+     "stored": true,
+     "samples": []
+    },
+    "date_last_stage_update": {
+     "label": "Last Stage Update",
+     "help": "Date on which the state of your task has last been modified.\nBased on this information you can identify tasks that are stalling and get statistics on the time it usually takes to move tasks from one stage/state to another.",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-14 08:07:00",
+      "2026-10-30 17:57:01"
+     ]
+    }
+   }
+  },
+  "stock.picking": {
+   "table": "stock_picking",
+   "rows": 1861,
+   "description": "Transfer",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      1861
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-13 08:58:00",
+      "2026-10-30 16:09:44.913251"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-16 08:34:00",
+      "2026-10-30 16:09:44.913251"
+     ]
+    },
+    "name": {
+     "label": "Reference",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "WH/OUT/00001",
+      "WH/OUT/00002",
+      "WH/OUT/00003"
+     ]
+    },
+    "sale_id": {
+     "label": "Sales Order",
+     "help": "",
+     "type": "many2one",
+     "relation": "sale.order",
+     "stored": true,
+     "samples": []
+    },
+    "state": {
+     "label": "Status",
+     "help": " * Draft: The transfer is not confirmed yet. Reservation doesn't apply.\n * Waiting another operation: This transfer is waiting for another operation before being ready.\n * Waiting: The transfer is waiting for the availability of some products.\n(a) The shipping policy is \"As soon as possible\": no product could be reserved.\n(b) The shipping policy is \"When all products are ready\": not all the products could be reserved.\n * Ready: The transfer is ready to be processed.\n(a) The shipping policy is \"As soon as possible\": at least one product has been reserved.\n(b) The shipping policy is \"When all products are ready\": all product have been reserved.\n * Done: The transfer has been processed.\n * Cancelled: The transfer has been cancelled.",
+     "type": "selection",
+     "relation": "",
+     "stored": true,
+     "values": [
+      [
+       "draft",
+       "Draft"
+      ],
+      [
+       "waiting",
+       "Waiting Another Operation"
+      ],
+      [
+       "confirmed",
+       "Waiting"
+      ],
+      [
+       "assigned",
+       "Ready"
+      ],
+      [
+       "done",
+       "Done"
+      ],
+      [
+       "cancel",
+       "Cancelled"
+      ]
+     ],
+     "samples": [
+      [
+       "done",
+       1811
+      ],
+      [
+       "assigned",
+       50
+      ]
+     ]
+    },
+    "scheduled_date": {
+     "label": "Scheduled Date",
+     "help": "Scheduled time for the first part of the shipment to be processed. Setting manually a value here would set it as expected date for all the stock moves.",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-13 08:58:00",
+      "2026-10-30 16:09:44"
+     ]
+    },
+    "date_done": {
+     "label": "Date of Transfer",
+     "help": "Date at which the transfer has been processed or cancelled.",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-16 08:34:00",
+      "2026-10-30 08:50:00"
+     ]
+    }
+   }
+  },
+  "stock.move": {
+   "table": "stock_move",
+   "rows": 2626,
+   "description": "Stock Move",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      2626
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-10-30 16:09:44.913251"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-10-30 16:09:44.913251"
+     ]
+    },
+    "picking_id": {
+     "label": "Transfer",
+     "help": "",
+     "type": "many2one",
+     "relation": "stock.picking",
+     "stored": true,
+     "samples": []
+    },
+    "product_id": {
+     "label": "Product",
+     "help": "",
+     "type": "many2one",
+     "relation": "product.product",
+     "stored": true,
+     "samples": []
+    },
+    "product_uom_qty": {
+     "label": "Demand",
+     "help": "This is the quantity of product that is planned to be moved.Lowering this quantity does not generate a backorder.Changing this quantity on assigned moves affects the product reservation, and should be done with care.",
+     "type": "float",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1.0,
+      1000000.0
+     ]
+    },
+    "quantity": {
+     "label": "Quantity",
+     "help": "",
+     "type": "float",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1.0,
+      1000000.0
+     ]
+    },
+    "state": {
+     "label": "Status",
+     "help": "* New: The stock move is created but not confirmed.\n* Waiting Another Move: A linked stock move should be done before this one.\n* Waiting: The stock move is confirmed but the product can't be reserved.\n* Available: The product of the stock move is reserved.\n* Done: The product has been transferred and the transfer has been confirmed.",
+     "type": "selection",
+     "relation": "",
+     "stored": true,
+     "values": [
+      [
+       "draft",
+       "New"
+      ],
+      [
+       "waiting",
+       "Waiting Another Move"
+      ],
+      [
+       "confirmed",
+       "Waiting"
+      ],
+      [
+       "partially_available",
+       "Partially Available"
+      ],
+      [
+       "assigned",
+       "Available"
+      ],
+      [
+       "done",
+       "Done"
+      ],
+      [
+       "cancel",
+       "Cancelled"
+      ]
+     ],
+     "samples": [
+      [
+       "done",
+       2569
+      ],
+      [
+       "assigned",
+       57
+      ]
+     ]
+    }
+   }
+  },
+  "contract.contract": {
+   "table": "contract_contract",
+   "rows": 1785,
+   "description": "Contract",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      1785
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-17 08:11:00",
+      "2026-10-30 17:58:01.603980"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2026-10-01 08:35:00",
+      "2026-10-30 21:00:00"
+     ]
+    },
+    "active": {
+     "label": "Active",
+     "help": "",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       true,
+       1785
+      ]
+     ]
+    },
+    "name": {
+     "label": "Name",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "S00001",
+      "S00002-01",
+      "S00004"
+     ]
+    },
+    "partner_id": {
+     "label": "Partner",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.partner",
+     "stored": true,
+     "samples": []
+    },
+    "date_start": {
+     "label": "Start Date",
+     "help": "Contract activation date (first recurrence starts here)",
+     "type": "date",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-17",
+      "2026-10-30"
+     ]
+    },
+    "date_end": {
+     "label": "End Date",
+     "help": "Optional contract termination date (limits recurrence)",
+     "type": "date",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2027-01-16",
+      "2029-10-29"
+     ]
+    },
+    "recurring_next_date": {
+     "label": "Date of Next Invoice",
+     "help": "",
+     "type": "date",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2026-11-01",
+      "2026-11-30"
+     ]
+    }
+   }
+  },
+  "contract.line": {
+   "table": "contract_line",
+   "rows": 3461,
+   "description": "Contract Line",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      3461
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-17 08:11:00",
+      "2026-10-30 17:58:01.603980"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2026-10-01 08:35:00",
+      "2026-10-30 21:00:00"
+     ]
+    },
+    "active": {
+     "label": "Active",
+     "help": "",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       true,
+       3461
+      ]
+     ]
+    },
+    "currency_id": {
+     "label": "Currency",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.currency",
+     "stored": true,
+     "samples": []
+    },
+    "contract_id": {
+     "label": "Contract",
+     "help": "",
+     "type": "many2one",
+     "relation": "contract.contract",
+     "stored": true,
+     "samples": []
+    },
+    "product_id": {
+     "label": "Product",
+     "help": "",
+     "type": "many2one",
+     "relation": "product.product",
+     "stored": true,
+     "samples": []
+    },
+    "quantity": {
+     "label": "Quantity",
+     "help": "",
+     "type": "float",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1.0,
+      150.0
+     ]
+    },
+    "sale_order_line_id": {
+     "label": "Sale Order Line",
+     "help": "",
+     "type": "many2one",
+     "relation": "sale.order.line",
+     "stored": true,
+     "samples": []
+    },
+    "date_start": {
+     "label": "Start Date",
+     "help": "Contract activation date (first recurrence starts here)",
+     "type": "date",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-17",
+      "2026-10-30"
+     ]
+    },
+    "date_end": {
+     "label": "End Date",
+     "help": "Optional contract termination date (limits recurrence)",
+     "type": "date",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2027-01-16",
+      "2029-10-29"
+     ]
+    },
+    "recurring_next_date": {
+     "label": "Date of Next Invoice",
+     "help": "",
+     "type": "date",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2026-11-01",
+      "2026-11-30"
+     ]
+    }
+   }
+  },
+  "account.fiscal.position": {
+   "table": "account_fiscal_position",
+   "rows": 5,
+   "description": "Fiscal Position",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      3,
+      7
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2025-01-01 07:00:00"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2025-01-01 07:00:00"
+     ]
+    },
+    "active": {
+     "label": "Active",
+     "help": "By unchecking the active field, you may hide a fiscal position without deleting it.",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       true,
+       5
+      ]
+     ]
+    },
+    "name": {
+     "label": "Fiscal Position",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "EU private",
+      "Extra-Community Taxable Person",
+      "Intra-Community Taxable Person"
+     ]
+    }
+   }
+  },
+  "account.move": {
+   "table": "account_move",
+   "rows": 41576,
+   "description": "Journal Entry",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      41576
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-27 08:30:00",
+      "2026-10-31 17:57:05"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-02-07 08:52:00",
+      "2026-10-31 17:57:05"
+     ]
+    },
+    "currency_id": {
+     "label": "Currency",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.currency",
+     "stored": true,
+     "samples": []
+    },
+    "name": {
+     "label": "Number",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "INV/2025/00001",
+      "INV/2025/00002",
+      "INV/2025/00003"
+     ]
+    },
+    "move_type": {
+     "label": "Type",
+     "help": "",
+     "type": "selection",
+     "relation": "",
+     "stored": true,
+     "values": [
+      [
+       "entry",
+       "Journal Entry"
+      ],
+      [
+       "out_invoice",
+       "Customer Invoice"
+      ],
+      [
+       "out_refund",
+       "Customer Credit Note"
+      ],
+      [
+       "in_invoice",
+       "Vendor Bill"
+      ],
+      [
+       "in_refund",
+       "Vendor Credit Note"
+      ],
+      [
+       "out_receipt",
+       "Sales Receipt"
+      ],
+      [
+       "in_receipt",
+       "Purchase Receipt"
+      ]
+     ],
+     "samples": [
+      [
+       "out_invoice",
+       21962
+      ],
+      [
+       "entry",
+       18996
+      ],
+      [
+       "out_refund",
+       618
+      ]
+     ]
+    },
+    "state": {
+     "label": "Status",
+     "help": "",
+     "type": "selection",
+     "relation": "",
+     "stored": true,
+     "values": [
+      [
+       "draft",
+       "Draft"
+      ],
+      [
+       "posted",
+       "Posted"
+      ],
+      [
+       "cancel",
+       "Cancelled"
+      ]
+     ],
+     "samples": [
+      [
+       "posted",
+       41576
+      ]
+     ]
+    },
+    "payment_state": {
+     "label": "Payment Status",
+     "help": "",
+     "type": "selection",
+     "relation": "",
+     "stored": true,
+     "values": [
+      [
+       "not_paid",
+       "Not Paid"
+      ],
+      [
+       "in_payment",
+       "In Payment"
+      ],
+      [
+       "paid",
+       "Paid"
+      ],
+      [
+       "partial",
+       "Partially Paid"
+      ],
+      [
+       "reversed",
+       "Reversed"
+      ],
+      [
+       "blocked",
+       "Blocked"
+      ],
+      [
+       "invoicing_legacy",
+       "Invoicing App Legacy"
+      ]
+     ],
+     "samples": [
+      [
+       "not_paid",
+       21344
+      ],
+      [
+       "paid",
+       19614
+      ],
+      [
+       "reversed",
+       618
+      ]
+     ]
+    },
+    "partner_id": {
+     "label": "Partner",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.partner",
+     "stored": true,
+     "samples": []
+    },
+    "invoice_date": {
+     "label": "Invoice/Bill Date",
+     "help": "",
+     "type": "date",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-27",
+      "2026-10-30"
+     ]
+    },
+    "invoice_date_due": {
+     "label": "Due Date",
+     "help": "",
+     "type": "date",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-02-22",
+      "2026-11-29"
+     ]
+    },
+    "amount_untaxed": {
+     "label": "Untaxed Amount",
+     "help": "",
+     "type": "monetary",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0.0,
+      145007.25
+     ]
+    },
+    "amount_tax": {
+     "label": "Tax",
+     "help": "",
+     "type": "monetary",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0.0,
+      24651.23
+     ]
+    },
+    "amount_total": {
+     "label": "Total",
+     "help": "",
+     "type": "monetary",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      120.0,
+      169658.48
+     ]
+    },
+    "amount_residual": {
+     "label": "Amount Due",
+     "help": "",
+     "type": "monetary",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0.0,
+      79483.95
+     ]
+    },
+    "fiscal_position_id": {
+     "label": "Fiscal Position",
+     "help": "Fiscal positions are used to adapt taxes and accounts for particular customers or sales orders/invoices. The default value comes from the customer.",
+     "type": "many2one",
+     "relation": "account.fiscal.position",
+     "stored": true,
+     "samples": []
+    },
+    "reversed_entry_id": {
+     "label": "Reversal of",
+     "help": "",
+     "type": "many2one",
+     "relation": "account.move",
+     "stored": true,
+     "samples": []
+    },
+    "ref": {
+     "label": "Reference",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "Credit note: Wrong pro-rata",
+      "Reissued: Wrong pro-rata",
+      "Credit note: Wrong VAT treatment"
+     ]
+    }
+   }
+  },
+  "account.move.line": {
+   "table": "account_move_line",
+   "rows": 114881,
+   "description": "Journal Item",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      115553
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-27 08:30:00",
+      "2026-10-31 17:57:05"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-02-07 08:52:00",
+      "2026-10-31 17:57:05"
+     ]
+    },
+    "currency_id": {
+     "label": "Currency",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.currency",
+     "stored": true,
+     "samples": []
+    },
+    "move_id": {
+     "label": "Journal Entry",
+     "help": "",
+     "type": "many2one",
+     "relation": "account.move",
+     "stored": true,
+     "samples": []
+    },
+    "product_id": {
+     "label": "Product",
+     "help": "",
+     "type": "many2one",
+     "relation": "product.product",
+     "stored": true,
+     "samples": []
+    },
+    "quantity": {
+     "label": "Quantity",
+     "help": "The optional quantity expressed by this line, eg: number of product sold. The quantity is not a legal requirement but is very useful for some reports.",
+     "type": "float",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0.0,
+      150.0
+     ]
+    },
+    "price_unit": {
+     "label": "Unit Price",
+     "help": "",
+     "type": "float",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0.0,
+      1500.0
+     ]
+    },
+    "price_subtotal": {
+     "label": "Subtotal",
+     "help": "",
+     "type": "monetary",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      -169658.48,
+      169658.48
+     ]
+    },
+    "contract_line_id": {
+     "label": "Contract Line",
+     "help": "",
+     "type": "many2one",
+     "relation": "contract.line",
+     "stored": true,
+     "samples": []
+    },
+    "sale_line_ids": {
+     "label": "Sales Order Lines",
+     "help": "",
+     "type": "many2many",
+     "relation": "sale.order.line",
+     "stored": true,
+     "samples": []
+    },
+    "date_maturity": {
+     "label": "Due Date",
+     "help": "This field is used for payable and receivable journal entries. You can put the limit date for the payment of this line.",
+     "type": "date",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-02-22",
+      "2026-11-29"
+     ]
+    },
+    "amount_residual": {
+     "label": "Residual Amount",
+     "help": "The residual amount on a journal item expressed in the company currency.",
+     "type": "monetary",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0.0,
+      169658.48
+     ]
+    },
+    "reconciled": {
+     "label": "Reconciled",
+     "help": "",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       false,
+       75653
+      ],
+      [
+       true,
+       39228
+      ]
+     ]
+    }
+   }
+  },
+  "account.payment": {
+   "table": "account_payment",
+   "rows": 18996,
+   "description": "Payments",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      18996
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-02-22 09:44:55",
+      "2026-10-31 17:57:05"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-02-22 09:44:55",
+      "2026-10-31 17:57:05"
+     ]
+    },
+    "currency_id": {
+     "label": "Currency",
+     "help": "The payment's currency.",
+     "type": "many2one",
+     "relation": "res.currency",
+     "stored": true,
+     "samples": []
+    },
+    "name": {
+     "label": "Number",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "PBNK1/2025/00001",
+      "PBNK1/2025/00002",
+      "PBNK1/2025/00003"
+     ]
+    },
+    "partner_id": {
+     "label": "Customer/Vendor",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.partner",
+     "stored": true,
+     "samples": []
+    },
+    "amount": {
+     "label": "Amount",
+     "help": "",
+     "type": "monetary",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      120.0,
+      169658.48
+     ]
+    },
+    "date": {
+     "label": "Date",
+     "help": "",
+     "type": "date",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-02-22",
+      "2026-10-31"
+     ]
+    },
+    "state": {
+     "label": "State",
+     "help": "",
+     "type": "selection",
+     "relation": "",
+     "stored": true,
+     "values": [
+      [
+       "draft",
+       "Draft"
+      ],
+      [
+       "in_process",
+       "In Process"
+      ],
+      [
+       "paid",
+       "Paid"
+      ],
+      [
+       "canceled",
+       "Canceled"
+      ],
+      [
+       "rejected",
+       "Rejected"
+      ]
+     ],
+     "samples": [
+      [
+       "paid",
+       18996
+      ]
+     ]
+    },
+    "payment_type": {
+     "label": "Payment Type",
+     "help": "",
+     "type": "selection",
+     "relation": "",
+     "stored": true,
+     "values": [
+      [
+       "outbound",
+       "Send"
+      ],
+      [
+       "inbound",
+       "Receive"
+      ]
+     ],
+     "samples": [
+      [
+       "inbound",
+       18996
+      ]
+     ]
+    }
+   }
+  },
+  "account.partial.reconcile": {
+   "table": "account_partial_reconcile",
+   "rows": 19614,
+   "description": "Partial Reconcile",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      19614
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-02-07 08:52:00",
+      "2026-10-31 17:57:05"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-02-07 08:52:00",
+      "2026-10-31 17:57:05"
+     ]
+    },
+    "debit_move_id": {
+     "label": "Debit Move",
+     "help": "",
+     "type": "many2one",
+     "relation": "account.move.line",
+     "stored": true,
+     "samples": []
+    },
+    "credit_move_id": {
+     "label": "Credit Move",
+     "help": "",
+     "type": "many2one",
+     "relation": "account.move.line",
+     "stored": true,
+     "samples": []
+    },
+    "amount": {
+     "label": "Amount",
+     "help": "Always positive amount concerned by this matching expressed in the company currency.",
+     "type": "monetary",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      120.0,
+      169658.48
+     ]
+    },
+    "max_date": {
+     "label": "Max Date of Matched Lines",
+     "help": "",
+     "type": "date",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-02-07",
+      "2026-10-31"
+     ]
+    }
+   }
+  },
+  "credit.control.line": {
+   "table": "credit_control_line",
+   "rows": 4353,
+   "description": "A credit control line",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      4353
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-04-05 21:00:00",
+      "2026-10-05 21:00:00"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-04-05 21:00:00",
+      "2026-10-05 21:00:00"
+     ]
+    },
+    "currency_id": {
+     "label": "Currency",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.currency",
+     "stored": true,
+     "samples": []
+    },
+    "move_line_id": {
+     "label": "Move line",
+     "help": "",
+     "type": "many2one",
+     "relation": "account.move.line",
+     "stored": true,
+     "samples": []
+    },
+    "partner_id": {
+     "label": "Partner",
+     "help": "",
+     "type": "many2one",
+     "relation": "res.partner",
+     "stored": true,
+     "samples": []
+    },
+    "date": {
+     "label": "Controlling date",
+     "help": "",
+     "type": "date",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-04-05",
+      "2026-10-05"
+     ]
+    },
+    "date_due": {
+     "label": "Due date",
+     "help": "",
+     "type": "date",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-03-08",
+      "2026-09-25"
+     ]
+    },
+    "amount_due": {
+     "label": "Due Amount Tax incl.",
+     "help": "",
+     "type": "float",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      210.6,
+      106046.93
+     ]
+    },
+    "policy_level_id": {
+     "label": "Overdue Level",
+     "help": "",
+     "type": "many2one",
+     "relation": "credit.control.policy.level",
+     "stored": true,
+     "samples": []
+    },
+    "state": {
+     "label": "State",
+     "help": "Draft lines need to be triaged.\nIgnored lines are lines for which we do not want to send something.\nDraft and ignored lines will be generated again on the next run.",
+     "type": "selection",
+     "relation": "",
+     "stored": true,
+     "values": [
+      [
+       "draft",
+       "Draft"
+      ],
+      [
+       "ignored",
+       "Ignored"
+      ],
+      [
+       "queued",
+       "Queued"
+      ],
+      [
+       "to_be_sent",
+       "To Do"
+      ],
+      [
+       "sent",
+       "Done"
+      ],
+      [
+       "error",
+       "Error"
+      ],
+      [
+       "email_error",
+       "Emailing Error"
+      ]
+     ],
+     "samples": [
+      [
+       "draft",
+       3286
+      ],
+      [
+       "ignored",
+       1067
+      ]
+     ]
+    }
+   }
+  },
+  "credit.control.policy.level": {
+   "table": "credit_control_policy_level",
+   "rows": 6,
+   "description": "A credit control policy level",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      6
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2026-11-30 14:16:12.236485",
+      "2026-11-30 14:16:12.236485"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2026-11-30 14:16:12.236485",
+      "2026-11-30 14:16:12.236485"
+     ]
+    },
+    "name": {
+     "label": "Name",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "30 days end of month",
+      "10 days last reminder",
+      "10 days net"
+     ]
+    },
+    "level": {
+     "label": "Level",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      3
+     ]
+    },
+    "delay_days": {
+     "label": "Delay (in days)",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0,
+      60
+     ]
+    }
+   }
+  },
+  "mail.activity": {
+   "table": "mail_activity",
+   "rows": 267,
+   "description": "Activity",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      267
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-02-07 08:15:00",
+      "2026-10-31 15:15:13"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-02-10 10:18:00",
+      "2026-10-31 15:15:13"
+     ]
+    },
+    "active": {
+     "label": "Active",
+     "help": "",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       false,
+       259
+      ],
+      [
+       true,
+       8
+      ]
+     ]
+    },
+    "res_model": {
+     "label": "Related Document Model",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "account.move"
+     ]
+    },
+    "res_id": {
+     "label": "Related Document ID",
+     "help": "",
+     "type": "many2one_reference",
+     "relation": "",
+     "stored": true,
+     "samples": []
+    },
+    "activity_type_id": {
+     "label": "Activity Type",
+     "help": "",
+     "type": "many2one",
+     "relation": "mail.activity.type",
+     "stored": true,
+     "samples": []
+    },
+    "summary": {
+     "label": "Summary",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "Dispute about the service",
+      "Dispute caused by our invoice"
+     ]
+    },
+    "date_deadline": {
+     "label": "Due Date",
+     "help": "",
+     "type": "date",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-02-17",
+      "2026-11-10"
+     ]
+    }
+   }
+  },
+  "mail.activity.type": {
+   "table": "mail_activity_type",
+   "rows": 7,
+   "description": "Activity Type",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      7
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:15:44.618339"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:15:48.934324"
+     ]
+    },
+    "active": {
+     "label": "Active",
+     "help": "",
+     "type": "boolean",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      [
+       true,
+       6
+      ],
+      [
+       false,
+       1
+      ]
+     ]
+    },
+    "name": {
+     "label": "Name",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "Call",
+      "Dispute",
+      "Document"
+     ]
+    }
+   }
+  },
+  "mail.message": {
+   "table": "mail_message",
+   "rows": 204071,
+   "description": "Message",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      204071
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:16:27.662925"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:16:27.662925"
+     ]
+    },
+    "model": {
+     "label": "Related Document Model",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "account.move",
+      "sale.order",
+      "account.payment"
+     ]
+    },
+    "res_id": {
+     "label": "Related Document ID",
+     "help": "",
+     "type": "many2one_reference",
+     "relation": "",
+     "stored": true,
+     "samples": []
+    },
+    "date": {
+     "label": "Date",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:16:29"
+     ]
+    },
+    "message_type": {
+     "label": "Type",
+     "help": "Used to categorize message generator\n'email': generated by an incoming email e.g. mailgateway\n'comment': generated by user input e.g. through discuss or composer\n'email_outgoing': generated by a mailing\n'notification': generated by system e.g. tracking messages\n'auto_comment': generated by automated notification mechanism e.g. acknowledgment\n'user_notification': generated for a specific recipient",
+     "type": "selection",
+     "relation": "",
+     "stored": true,
+     "values": [
+      [
+       "email",
+       "Incoming Email"
+      ],
+      [
+       "comment",
+       "Comment"
+      ],
+      [
+       "email_outgoing",
+       "Outgoing Email"
+      ],
+      [
+       "notification",
+       "System notification"
+      ],
+      [
+       "auto_comment",
+       "Automated Targeted Notification"
+      ],
+      [
+       "out_of_office",
+       "Out-of-office Message"
+      ],
+      [
+       "user_notification",
+       "User Specific Notification"
+      ],
+      [
+       "sms",
+       "SMS"
+      ],
+      [
+       "snailmail",
+       "Snailmail"
+      ]
+     ],
+     "samples": [
+      [
+       "notification",
+       193920
+      ],
+      [
+       "user_notification",
+       10150
+      ],
+      [
+       "email",
+       1
+      ]
+     ]
+    },
+    "mail_activity_type_id": {
+     "label": "Mail Activity Type",
+     "help": "",
+     "type": "many2one",
+     "relation": "mail.activity.type",
+     "stored": true,
+     "samples": []
+    },
+    "author_id": {
+     "label": "Author",
+     "help": "Author of the message. If not set, email_from may hold an email address that did not match any partner.",
+     "type": "many2one",
+     "relation": "res.partner",
+     "stored": true
+    }
+   }
+  },
+  "mail.tracking.value": {
+   "table": "mail_tracking_value",
+   "rows": 127952,
+   "description": "Mail Tracking Value",
+   "fields": {
+    "id": {
+     "label": "ID",
+     "help": "",
+     "type": "integer",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      1,
+      127952
+     ]
+    },
+    "create_date": {
+     "label": "Created on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:16:27.662925"
+     ]
+    },
+    "write_date": {
+     "label": "Last Updated on",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "2025-01-01 07:00:00",
+      "2026-11-30 14:16:27.662925"
+     ]
+    },
+    "currency_id": {
+     "label": "Currency",
+     "help": "Used to display the currency when tracking monetary values",
+     "type": "many2one",
+     "relation": "res.currency",
+     "stored": true,
+     "samples": []
+    },
+    "mail_message_id": {
+     "label": "Message ID",
+     "help": "",
+     "type": "many2one",
+     "relation": "mail.message",
+     "stored": true,
+     "samples": []
+    },
+    "field_id": {
+     "label": "Field",
+     "help": "",
+     "type": "many2one",
+     "relation": "ir.model.fields",
+     "stored": true,
+     "samples": []
+    },
+    "old_value_char": {
+     "label": "Old Value Char",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "Not Paid",
+      "Draft",
+      "In progress"
+     ]
+    },
+    "new_value_char": {
+     "label": "New Value Char",
+     "help": "",
+     "type": "char",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      "Paid",
+      "Posted",
+      "Done"
+     ]
+    },
+    "old_value_float": {
+     "label": "Old Value Float",
+     "help": "",
+     "type": "float",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      0.0,
+      147997.4
+     ]
+    },
+    "new_value_float": {
+     "label": "New Value Float",
+     "help": "",
+     "type": "float",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      310.0,
+      148614.13
+     ]
+    },
+    "old_value_datetime": {
+     "label": "Old Value DateTime",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      null,
+      null
+     ]
+    },
+    "new_value_datetime": {
+     "label": "New Value Datetime",
+     "help": "",
+     "type": "datetime",
+     "relation": "",
+     "stored": true,
+     "samples": [
+      null,
+      null
+     ]
+    }
+   }
+  }
+ }
+}

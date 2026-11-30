@@ -1,0 +1,24 @@
+{
+  "project": "altaira-telecom",
+  "database": "altaira_telecom",
+  "port": 8079,
+  "modules": [
+    "crm",
+    "sale_management",
+    "sale_crm",
+    "sale_stock",
+    "sale_project",
+    "account",
+    "l10n_lu",
+    "sale_order_revision",
+    "contract",
+    "product_contract",
+    "account_credit_control"
+  ],
+  "oca": [
+    {"repository": "sale-workflow", "commit": "d615076dcf60f1e92d519e4f19ee1a6e0528a26f", "modules": ["sale_order_revision"]},
+    {"repository": "server-ux", "commit": "0e1041b9820b85ddf10db9aec063e05470251607", "modules": ["base_revision"]},
+    {"repository": "contract", "commit": "fa29fddf73767a2b18c9fa3393ec9ffbaf7b9100", "modules": ["contract", "product_contract", "contract_termination", "contract_line_successor"]},
+    {"repository": "credit-control", "commit": "dc20cc4b5437397d7f04ff3aa6cf2bda31f3d552", "modules": ["account_credit_control"]}
+  ]
+}

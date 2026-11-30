@@ -1,0 +1,39 @@
+{
+  "concepts": [
+    {"name": "Customer", "models": ["res.partner"], "definition": "A company Altaira Telecom sells to, with its legal identity (VAT number, address) and the persons it deals with (its contacts)."},
+    {"name": "Sales rep", "models": ["res.users", "crm.team"], "definition": "An Altaira Telecom employee who owns opportunities and quotes; reps are grouped in one sales team per country."},
+    {"name": "Opportunity", "models": ["crm.lead"], "definition": "A potential sale to a customer, won when its quote is signed, lost otherwise."},
+    {"name": "Offer", "models": ["product.product", "product.template", "product.category"], "definition": "What can be sold: a recurring service (access, licence, SLA), a one-time service (installation, activation) or equipment (router, SIM, handset), in one of two families, Business Fibre & SD-WAN or Mobile Fleet."},
+    {"name": "Quote", "models": ["sale.order", "sale.order.line"], "definition": "A priced proposal to a customer, revised until it is signed, lost or expired. Each revision is kept, archived, with the reason it was made."},
+    {"name": "Order", "models": ["sale.order", "sale.order.line"], "definition": "A signed quote, confirmed: the same record as the quote, in the confirmed state."},
+    {"name": "Rework reason", "models": ["crm.tag", "project.tags"], "definition": "Why the process went back a step: a tag on a quote revision, an order or a task put on hold, or the reference of a credit note. Each reason is either an internal error or not."},
+    {"name": "Delivery task", "models": ["project.task", "project.project", "project.task.type"], "definition": "A step of order validation or of service delivery (feasibility, survey, installation, provisioning, porting, activation), put on hold when it fails and resumed."},
+    {"name": "Equipment shipment", "models": ["stock.picking", "stock.move"], "definition": "The delivery of the equipment of an order to the customer."},
+    {"name": "Subscription", "models": ["contract.contract", "contract.line"], "definition": "The recurring service of an order once activated, invoiced every month for 36 months (fibre) or 24 months (mobile)."},
+    {"name": "Invoice", "models": ["account.move", "account.move.line", "account.fiscal.position"], "definition": "A bill sent to a customer: one-time charges from the order, monthly charges from the subscription. A wrong invoice is cancelled by a credit note and issued again."},
+    {"name": "Credit note", "models": ["account.move", "account.move.line"], "definition": "The cancellation of a wrong invoice, for its whole amount, with the reason in its reference."},
+    {"name": "Payment", "models": ["account.payment", "account.partial.reconcile"], "definition": "Money received from a customer, matched against the invoices it settles."},
+    {"name": "Reminder", "models": ["credit.control.line", "credit.control.policy.level"], "definition": "A dunning step on an overdue invoice: the first reminder, the second, then the last."},
+    {"name": "Dispute", "models": ["mail.activity", "mail.activity.type"], "definition": "A customer contesting an invoice, open until it is resolved; caused by our error or by the service itself."},
+    {"name": "Change history", "models": ["mail.message", "mail.tracking.value"], "definition": "What changed on a record, when and by whom: the source of the event log, attached to every record above."}
+  ],
+  "relations": [
+    ["Customer", "is pursued in", "Opportunity"],
+    ["Sales rep", "owns", "Opportunity"],
+    ["Opportunity", "is quoted in", "Quote"],
+    ["Quote", "lists", "Offer"],
+    ["Quote", "is revised for", "Rework reason"],
+    ["Quote", "becomes", "Order"],
+    ["Order", "is validated and delivered by", "Delivery task"],
+    ["Delivery task", "is held for", "Rework reason"],
+    ["Order", "ships", "Equipment shipment"],
+    ["Order", "starts", "Subscription"],
+    ["Order", "is invoiced by", "Invoice"],
+    ["Subscription", "is invoiced by", "Invoice"],
+    ["Invoice", "is cancelled by", "Credit note"],
+    ["Invoice", "is settled by", "Payment"],
+    ["Invoice", "triggers", "Reminder"],
+    ["Invoice", "is contested in", "Dispute"],
+    ["Change history", "records changes of", "Quote"]
+  ]
+}
