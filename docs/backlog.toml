@@ -172,3 +172,19 @@ status = "to do"
 added = 2026-11-30
 depends_on = ["BL-02"]
 tasks = ["[ ] Trial and comparison with the local setup"]
+
+[[item]]
+id = "BL-14"
+title = "Work from a Mac as from Windows"
+moscow = "must"
+milestone = "R1"
+module = "project"
+status = "done"
+added = 2026-11-30
+features = ["MAINT-01"]
+note = "Second workstation set up on 2026-11-30; the defects it showed are DEF-009 (hooks without Docker) and DEF-010 (hooks not executable)."
+tasks = [
+  "[x] Repository cloned and its CI commands run on macOS",
+  "[x] Hooks skip the secret scan when Docker is not installed (DEF-009)",
+  "[x] Hooks stored as executable, so macOS runs them (DEF-010)",
+]
