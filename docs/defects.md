@@ -6,7 +6,7 @@
 
 What broke, why, how it was settled, and what keeps it from coming back. One entry per real defect
 detected (code, configuration, content, tool, environment, third party or the way we work), each
-with its regression test, check or rule. **8 defects**: 8 fixed, 0 worked around, 0 open.
+with its regression test, check or rule. **9 defects**: 9 fixed, 0 worked around, 0 open.
 
 Types: code, configuration, content, tool, environment, third party, process. Tags: ci, docker, git, oca, odoo, simulator, tests, windows.
 
@@ -22,6 +22,7 @@ Types: code, configuration, content, tool, environment, third party, process. Ta
 | [DEF-006](#def-006) | 2026-11-30 | Customers were stamped with today's date again: Odoo raises their rank through a new cursor | code | major | ✓ fixed |
 | [DEF-007](#def-007) | 2026-11-30 | Four coherence checks passed without examining a single row | code | minor | ✓ fixed |
 | [DEF-008](#def-008) | 2026-11-30 | Contracts ended after one month: customers were billed once instead of every month | configuration | major | ✓ fixed |
+| [DEF-009](#def-009) | 2026-11-30 | On a computer without Docker, the hooks crashed instead of skipping the secret scan | code | minor | ✓ fixed |
 
 ## Entries
 
@@ -126,3 +127,16 @@ Types: code, configuration, content, tool, environment, third party, process. Ta
 - **Lesson:** Coherent is not correct: check the data against the specification too, not only against itself.
 - **Proof:** `source/simulator/coherence/delivery.py`
 - **Links:** SOURCE-02, SOURCE-04
+
+<a id="def-009"></a>
+### DEF-009 · On a computer without Docker, the hooks crashed instead of skipping the secret scan
+
+`2026-11-30` · code · minor · ✓ fixed · tags: `docker`
+
+- **Finding:** On a new Mac where Docker was not installed yet, `tools/hooks.py ci` stopped with a traceback (FileNotFoundError: 'docker') instead of printing that the secret scan is skipped here.
+- **Cause:** The hook asked `docker info` whether Docker was running; a missing program does not answer with an exit code, it raises. Every computer it had run on had Docker installed, stopped at worst.
+- **Solution:** The hook first looks for the docker command on the PATH; without it, the scan is skipped and said so, as when Docker is stopped.
+- **Result:** The hooks run on a computer without Docker; CI still runs the scan.
+- **Lesson:** A missing program is not a failing one: test the case where it is not there at all.
+- **Proof:** `tests/tools/test_hooks.py`
+- **Links:** MAINT-01

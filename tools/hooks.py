@@ -10,6 +10,7 @@ Hooks are never skipped (no --no-verify): CI runs the same checks and blocks any
 
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -53,8 +54,8 @@ def run_checks(files: list[str], whole_repo: bool) -> None:
 
 
 def gitleaks(arguments: list[str]) -> None:
-    if run(["docker", "info"], capture_output=True).returncode != 0:
-        print("⚠ Docker is stopped: secret detection SKIPPED here (CI runs it).")
+    if shutil.which("docker") is None or run(["docker", "info"], capture_output=True).returncode != 0:
+        print("⚠ Docker is stopped or not installed: secret detection SKIPPED here (CI runs it).")
         return
     step("gitleaks (secrets)", GITLEAKS + [*arguments, "--redact", "--no-banner"])
 

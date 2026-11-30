@@ -136,3 +136,19 @@ resultat = "Contracts run for 36 or 24 months and are invoiced every month."
 lecon = "Coherent is not correct: check the data against the specification too, not only against itself."
 preuve = ["source/simulator/coherence/delivery.py"]
 liens = ["SOURCE-02", "SOURCE-04"]
+
+[[defaut]]
+id = "DEF-009"
+date = 2026-11-30
+titre = "On a computer without Docker, the hooks crashed instead of skipping the secret scan"
+type = "code"
+etiquettes = ["docker"]
+gravite = "minor"
+statut = "fixed"
+constat = "On a new Mac where Docker was not installed yet, `tools/hooks.py ci` stopped with a traceback (FileNotFoundError: 'docker') instead of printing that the secret scan is skipped here."
+cause = "The hook asked `docker info` whether Docker was running; a missing program does not answer with an exit code, it raises. Every computer it had run on had Docker installed, stopped at worst."
+solution = "The hook first looks for the docker command on the PATH; without it, the scan is skipped and said so, as when Docker is stopped."
+resultat = "The hooks run on a computer without Docker; CI still runs the scan."
+lecon = "A missing program is not a failing one: test the case where it is not there at all."
+preuve = ["tests/tools/test_hooks.py"]
+liens = ["MAINT-01"]
