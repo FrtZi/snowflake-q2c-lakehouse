@@ -9,9 +9,9 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-  "pytest==9.0.1",
-  "python-stdnum==2.1",  # le validateur de TVA qu'utilise Odoo, pour tester les numéros générés
-  "ruff==0.14.6",
+  "pytest==9.2.0",
+  "python-stdnum==2.2",  # le validateur de TVA qu'utilise Odoo, pour tester les numéros générés
+  "ruff==0.17.6",
   "tzdata==2025.2",  # fuseau du registre des défauts (tools/checks.py) : Windows n'a pas de base de fuseaux
 ]
 
